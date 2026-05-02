@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meine Downloads</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0b0c10;
+    color: #c5c6c7;
+    scroll-behavior: smooth;
+}
+
+
+#cursor-glow {
+    position: fixed;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(
+        circle,
+        rgba(102, 252, 241, 0.18) 0%,
+        rgba(69, 162, 158, 0.08) 35%,
+        rgba(0,0,0,0) 70%
+    );
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+
+    /* 🔥 Smooth Bewegung */
+    transition: left 0.08s linear, top 0.08s linear;
+    filter: blur(2px);
+}
+
+
+/* HEADER */
+header {
+    background-color: #1f2833;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    box-shadow: 0 4px 10px rgba(102, 252, 241, 0.2);
+    z-index: 1000;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    color: #66fcf1;
+}
+
+/* SECTION */
+section {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+h1 {
+    color: #45a29e;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+}
+
+/* AUTOCLICKER GRID */
+#autoclicker .items-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* CARD */
+.card {
+    background-color: #1f2833;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #2a3644;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(102, 252, 241, 0.15);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.icon-placeholder img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.screenshot-placeholder img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.download-btn {
+    display: block;
+    text-align: center;
+    padding: 12px 0;
+    margin-top: auto;
+    background-color: transparent;
+    color: #66fcf1;
+    border: 2px solid #66fcf1;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.download-btn:hover {
+    background-color: #66fcf1;
+    color: #0b0c10;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🔵 MOUSE GLOW ELEMENT -->
+<div id="cursor-glow"></div>
+
+<header>
+    <nav>
+        <ul>
+            <li><a href="#autoclicker">AutoClicker</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="autoclicker">
+<h1>AutoClicker</h1>
+
+<div class="items-grid">
+
+    <!-- V1 -->
+    <div class="card">
+        <div class="card-header">
+            <div class="icon-placeholder">
+                <img src="I.ico">
+            </div>
+            <h2>AutoClicker V1</h2>
+        </div>
+
+        <div class="screenshot-placeholder">
+            <img src="Screenshot 2026-05-02 120818.png">
+        </div>
+
+        <p>Ein einfacher AutoClicker.</p>
+
+        <a href="autoclicker_Version_1.zip" class="download-btn" download>
+            Download
+        </a>
+    </div>
+
+    <!-- V2 -->
+    <div class="card">
+        <div class="card-header">
+            <div class="icon-placeholder">
+                <img src="ICON.ico">
+            </div>
+            <h2>AutoClicker V2</h2>
+        </div>
+
+        <div class="screenshot-placeholder">
+            <img src="V2.png">
+        </div>
+
+        <p>Pro Version mit mehr Features.</p>
+
+        <a href="autoclicker.zip" class="download-btn" download>
+            Download
+        </a>
+    </div>
+
+</div>
+</section>
+
+<!-- 🔵 JAVASCRIPT FÜR MOUSE FOLLOW -->
+<script>
+const glow = document.getElementById("cursor-glow");
+
+document.addEventListener("mousemove", (e) => {
+    glow.style.left = e.clientX + "px";
+    glow.style.top = e.clientY + "px";
+});
+</script>
+
+</body>
+</html>
